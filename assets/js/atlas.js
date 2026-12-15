@@ -17,18 +17,20 @@ const scene = new T.Scene();
 const brain = new T.Group();
 scene.add(brain);
 const camera = new T.PerspectiveCamera(30,1,0.05,30);
-const homeRotation = [-0.20,-0.34,-0.075];
+const homeRotation = [-0.18,-0.46,-0.15];
 brain.rotation.set(...homeRotation);
-const hemi = new T.HemisphereLight(0xf3fff0,0x424952,1.35);
+const hemi = new T.HemisphereLight(0xe4e6ff,0x302533,1.05);
 scene.add(hemi);
-const key = new T.DirectionalLight(0xffedda,2.9);
-key.position.set(-2,4,5);
+const key = new T.DirectionalLight(0xffe9da,2.65);
+key.position.set(-2,3,3);
 scene.add(key);
-const rim = new T.DirectionalLight(0xa3dcc8,1.65);
-rim.position.set(2,1,-2);
+const rim = new T.DirectionalLight(0xb4bdff,3.7);
+rim.position.set(3,1,-1);
 scene.add(rim);
+const bounce = new T.DirectionalLight(0xff896c,.85);
+bounce.position.set(-1,-2,1);scene.add(bounce);
 
-let renderer, mesh, positions, baseColors, colors, neighbors;
+let renderer, mesh, lattice, positions, baseColors, colors, neighbors;
 let zoom=1, activeWave=null, stimulus=null, insertionStart=null;
 const pin = document.querySelector(".pin");
 const entry=vec(0,0,0), inward=vec(0,0,0);
@@ -126,7 +128,7 @@ function excite(origin){
   }
   activeWave={times,start:performance.now()/1000};
 }
-const tint=new T.Color(), warm=new T.Color(0xff9d57), cool=new T.Color(0xdbf999);
+const tint=new T.Color(), warm=new T.Color(0xff713d), cool=new T.Color(0xffa272);
 function paint(now){
   colors.array.set(baseColors);
   if(state.mode==="fMRI"){
@@ -162,7 +164,7 @@ function drawTrace(){
   context.clearRect(0,0,w,h);
   const m=modes[state.mode];
   context.lineWidth=1.5;
-  context.strokeStyle=state.mode==="fMRI"?"#fac698":state.mode==="MEG"?"#9bd5dc":"#bce4a6";
+  context.strokeStyle=state.mode==="fMRI"?"#c8bbfc":state.mode==="MEG"?"#9cddd4":"#ffa88b";
   context.beginPath();
   for(let i=0;i<=Math.ceil(w);i++){
     const value=signal(state.time-m.window+i/w*m.window);
@@ -207,7 +209,7 @@ function playback(){
 function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   renderer.setSize(w,h,false);camera.aspect=w/h;
-  camera.position.z=Math.max(3.78,5.15/camera.aspect)/zoom;
+  camera.position.z=Math.max(3.32,4.95/camera.aspect)/zoom;
   camera.updateProjectionMatrix();
 }
 function updatePin(){
@@ -236,6 +238,12 @@ function pick(x,y){
   excite(vertex);
 }
 function bind(){
+  const meshButton=$("mesh-view");
+  meshButton.onclick=()=>{
+    lattice.visible=!lattice.visible;
+    meshButton.setAttribute("aria-pressed", String(lattice.visible));
+    meshButton.title=lattice.visible?"Hide cortical mesh":"Show cortical mesh";
+  };
   document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>changeMode(b.dataset.mode));
   $("channel").onchange=e=>{
     const key={SEEG:"contact",MEG:"sensor",fMRI:"region"}[state.mode];
@@ -277,13 +285,16 @@ async function init(){
   for(let i=0;i<count;i++){
     const [x,y,z]=xyz.subarray(3*i,3*i+3);
     positions.setXYZ(i,-(y+18)/78,(z-15)/78,-x/78);
-    const v=clamp(.42-sulc[i]*.22,.09,.73);
-    tint.setRGB(v*1.02,v*1.04,v*.98).toArray(baseColors,i*3);
+    const v=clamp(.35-sulc[i]*.24,.052,.72);
+    tint.setRGB(v*.98,v*.87,v*1.03).toArray(baseColors,i*3);
   }
   colors=new T.BufferAttribute(baseColors.slice(),3);
   geom.setAttribute("position",positions);geom.setAttribute("color",colors);geom.setIndex(new T.BufferAttribute(faces,1));geom.computeVertexNormals();
-  mesh=new T.Mesh(geom,new T.MeshStandardMaterial({vertexColors:true,roughness:.84}));
+  mesh=new T.Mesh(geom,new T.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:.12,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
   brain.add(mesh);
+  // Use the same indexed surface for the overlay so the lattice follows every sulcus.
+  lattice=new T.Mesh(geom,new T.MeshBasicMaterial({wireframe:true,color:0x281e31,transparent:true,opacity:.52,depthWrite:false}));
+  lattice.visible=false;brain.add(lattice);
   neighbors=Array.from({length:count},()=>new Set());
   for(let i=0;i<faces.length;i+=3){
     for(let j=0;j<3;j++){const a=faces[i+j],b=faces[i+(j+1)%3];neighbors[a].add(b);neighbors[b].add(a);}
