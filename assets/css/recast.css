@@ -212,8 +212,14 @@ body:has(.gallery[open]) {overflow:hidden}
 .paper h3,.news-item h3 {font:36px/1.14 var(--serif);margin:14px 0 12px;max-width:48ch;text-wrap:balance}
 .citation {align-items:start;padding-block:32px}
 .citation h3 {margin-top:0}
+.paper.meeting-abstract {padding-block:22px}
+.paper.meeting-abstract h3 {font-size:26px;line-height:1.22;max-width:62ch;margin-bottom:6px}
+.meeting-abstract .entry-meta {color:var(--mint)}
+.meeting-abstract h3 .icon {margin-left:6px;color:var(--mint);width:16px;height:16px}
+.meeting-abstract .byline {font-size:14px}
 @media(min-width:581px) {
   .citation .entry-meta span {display:block;border:0;margin-bottom:9px;font:32px/1 var(--serif)}
+  .meeting-abstract .entry-meta span {font-size:25px}
 }
 .byline,.news-item p {color:var(--soft);font-size:16px;line-height:1.65}
 .resource-links {flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;font-weight:500}
@@ -276,6 +282,7 @@ body:has(.gallery[open]) {overflow:hidden}
   .people-widget {gap:35px 3%}
   .paper {grid-template-columns:29% 1fr;padding:30px 0}
   .paper h3,.news-item h3,.directions dt {font-size:28px}
+  .paper.meeting-abstract h3 {font-size:22px}
   .byline,.news-item p {font-size:15px}
 }
 @media(max-width:760px) {
@@ -348,6 +355,7 @@ body:has(.gallery[open]) {overflow:hidden}
   .slices {display:none}
   .paper {grid-template-columns:1fr;gap:20px}
   .paper.citation {gap:10px;padding-block:24px}
+  .paper.meeting-abstract {padding-block:18px}
   .page-heading .author-key {gap:4px 12px;font-size:13px}
   .paper-plate {aspect-ratio:2.05}
   .team-photo-stage {grid-template-columns:1fr}
