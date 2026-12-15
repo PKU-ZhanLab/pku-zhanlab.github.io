@@ -13,3 +13,6 @@ traces its coronal intersections at surface-RAS y = -58, -23 and 13 mm.
 
 Three.js r160 (MIT) and Lucide icons (ISC / MIT) are distributed with their
 notices in ../vendor/.
+
+DM Sans and Newsreader (Latin subsets) are served locally from ../fonts/
+with their SIL Open Font License notices. Font files from Google Fonts.

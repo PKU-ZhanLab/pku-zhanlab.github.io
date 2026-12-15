@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151517">
+  <meta name="theme-color" content="#0b0d10">
   <meta name="description" content="Laboratory for Representations and Computation Across Systems and Tasks at Peking University.">
   <title>ReCAST Lab · Peking University</title>
   <link rel="icon" href="/assets/atlas/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/recast.css">
 </head>
 <body>
@@ -14,36 +15,44 @@
   <div class="mast-inner">
     <a class="brand" href="/" aria-label="ReCAST Lab home"><img src="/assets/atlas/mark.svg" width="34" height="34" alt="">ReCAST Lab</a>
     <nav aria-label="Main navigation"><a href="/" aria-current="page">Overview</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="news.html">News</a></nav>
-    <a class="pku" href="https://www.pku.edu.cn/">Peking University <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a>
+    <a class="contact" href="mailto:jiayu.zhan@pku.edu.cn"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Mail"/></svg> Contact</a>
   </div>
 </header>
 <main>
-  <div class="atlas-wrap" id="hero">
+  <div class="atlas-wrap" id="hero" data-signal="SEEG">
     <section class="hero frame">
       <div class="hero-copy">
-        <p class="kicker"><span class="dash"></span>Cognitive science &amp; computation</p>
+        <a class="university" href="https://www.pku.edu.cn/"><span></span>Peking University</a>
         <h1>ReCAST <em>Lab</em></h1>
         <p class="expansion">Laboratory for Representations and Computation Across Systems and Tasks</p>
         <p class="summary">We study how brains and artificial systems turn sensory evidence into understanding, decisions, and action.</p>
-        <div class="actions"><a class="button" href="#console">Explore signals <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowDown"/></svg></a><a class="plain-link" href="#research">Our research <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        <div class="actions">
+          <a class="button" href="#research">Our research <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowDown"/></svg></a>
+          <a class="plain-link" href="publications.html">Publications <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a>
+        </div>
       </div>
       <div class="atlas" id="atlas">
-        <div class="plate-guide" aria-hidden="true"></div>
-        <div class="view-heading"><span class="plate-number">Fig. 01</span> Cortical surface <a class="template" href="https://nilearn.github.io/stable/modules/generated/nilearn.datasets.load_fsaverage.html" title="Cortical template source">fsaverage5</a></div>
         <div class="viewport">
           <img id="poster" src="/assets/atlas/cortex.webp" alt="Oblique view of the folded cortical surface" width="960" height="680">
           <canvas id="cortex" tabindex="0" aria-label="Interactive cortex. Drag or use arrow keys to rotate. Click a location or press Enter to select it."></canvas>
-          <div class="pin" hidden><span id="pin-label">Contact A1</span></div>
+          <div class="pin" hidden aria-hidden="true"><span id="pin-label">Contact A1</span></div>
         </div>
         <div class="view-foot">
-          <span class="view-hint"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Move"/></svg><span id="gesture">Drag to rotate</span></span>
-          <div class="view-tools"><button id="mesh-view" type="button" class="tool" aria-pressed="false" aria-label="Show cortical mesh" title="Show cortical mesh"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Scan"/></svg></button><button id="zoom-out" type="button" class="tool" aria-label="Zoom out" title="Zoom out"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Minus"/></svg></button><button id="zoom-in" type="button" class="tool" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Plus"/></svg></button><button id="reset-view" type="button" class="tool" aria-label="Reset view" title="Reset view"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#RotateCcw"/></svg></button></div>
+          <a class="template" href="https://nilearn.github.io/stable/modules/generated/nilearn.datasets.load_fsaverage.html" title="Cortical template: fsaverage5">Cortical surface <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a>
+          <div class="view-tools">
+            <button id="spin" type="button" class="tool" aria-pressed="false" aria-label="Auto-rotate" title="Auto-rotate"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Rotate3D"/></svg></button>
+            <button id="mesh-view" type="button" class="tool" aria-pressed="false" aria-label="Cortical mesh" title="Cortical mesh"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Scan"/></svg></button>
+            <button id="zoom-out" type="button" class="tool" aria-label="Zoom out" title="Zoom out"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Minus"/></svg></button>
+            <button id="zoom-in" type="button" class="tool" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Plus"/></svg></button>
+            <button id="reset-view" type="button" class="tool" aria-label="Reset view" title="Reset view"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#RotateCcw"/></svg></button>
+            <button id="expand" type="button" class="tool" aria-label="Expand atlas" title="Expand atlas"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Maximize"/></svg></button>
+          </div>
         </div>
       </div>
     </section>
     <section class="console frame" id="console" aria-label="Neural recording simulation">
       <div class="controls">
-        <div class="console-title"><span class="simulation">Simulation</span><h2>Signal explorer</h2></div>
+        <div class="console-title"><h2>Signal explorer</h2><span class="simulation">Simulation</span></div>
         <div class="modes" role="group" aria-label="Recording modality">
           <button type="button" data-mode="SEEG" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Activity"/></svg>SEEG</button><button type="button" data-mode="MEG" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Radio"/></svg>MEG</button><button type="button" data-mode="fMRI" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Scan"/></svg>fMRI</button>
         </div>
@@ -57,16 +66,16 @@
       <p id="atlas-status" role="status" hidden></p>
     </section>
   </div>
-  <div class="research-band"><section class="research frame" id="research">
-    <div class="research-intro"><p class="kicker"><span class="dash"></span> Research</p><h2>What we study</h2><p>At Peking University’s <a href="https://www.psy.pku.edu.cn/index.htm">School of Psychological and Cognitive Sciences</a>, we bring behavioral experiments, neural recordings, and computational models to the same questions.</p></div>
+  <section class="research frame" id="research">
+    <div class="research-intro"><h2>Research <em>areas</em></h2><p>At Peking University’s <a href="https://www.psy.pku.edu.cn/index.htm">School of Psychological and Cognitive Sciences</a>, we bring behavioral experiments, neural recordings, and computational models to the same questions.</p></div>
     <dl class="directions">
-      <div><dt><a href="publications.html#face-memory">Visual cognition &amp; reasoning</a></dt><dd>How do people infer intentions, emotions, and physical relationships from a scene?</dd></div>
-      <div><dt><a href="publications.html#perceptual-decisions">Neural encoding &amp; decoding</a></dt><dd>We track when and where representations emerge in the brain and test which computations explain them.</dd></div>
-      <div><dt><a href="publications.html#valuepilot">Value-guided agents</a></dt><dd>We study how human preferences can shape what artificial agents attend to, learn, and plan.</dd></div>
+      <div><dt><a href="publications.html#face-memory">Visual cognition &amp; reasoning <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></dt><dd>How do people infer intentions, emotions, and physical relationships from a scene?</dd></div>
+      <div><dt><a href="publications.html#perceptual-decisions">Neural encoding &amp; decoding <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></dt><dd>We track when and where representations emerge in the brain and test which computations explain them.</dd></div>
+      <div><dt><a href="publications.html#valuepilot">Value-guided agents <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></dt><dd>We study how human preferences can shape what artificial agents attend to, learn, and plan.</dd></div>
     </dl>
-  </section></div>
+  </section>
 </main>
-<footer class="foot"><div><a class="brand" href="/"><img src="/assets/atlas/mark.svg" width="26" height="26" alt="">ReCAST Lab</a><span>Peking University</span></div><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">© 2026 ReCAST Lab · CC BY-NC-ND 4.0</a></footer>
+<footer class="foot"><div><a class="brand" href="/"><img src="/assets/atlas/mark.svg" width="26" height="26" alt="">ReCAST Lab</a><a href="https://www.pku.edu.cn/">Peking University <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">© 2026 ReCAST Lab · CC BY-NC-ND 4.0</a></footer>
 <script type="module" src="/assets/js/atlas.js"></script>
 </body>
 </html>

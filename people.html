@@ -19,10 +19,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151517">
+  <meta name="theme-color" content="#0b0d10">
   <meta name="description" content="Our team at the School of Psychological and Cognitive Sciences, Peking University.">
   <title>People · ReCAST Lab</title>
   <link rel="icon" href="/assets/atlas/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/recast.css">
 </head>
 <body class="subpage people-page">
@@ -30,12 +31,19 @@
   <div class="mast-inner">
     <a class="brand" href="/" aria-label="ReCAST Lab home"><img src="/assets/atlas/mark.svg" width="34" height="34" alt="">ReCAST Lab</a>
     <nav aria-label="Main navigation"><a href="/">Overview</a><a href="people.html" aria-current="page">People</a><a href="publications.html">Publications</a><a href="news.html">News</a></nav>
-    <a class="pku" href="https://www.pku.edu.cn/">Peking University <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a>
+    <a class="contact" href="mailto:jiayu.zhan@pku.edu.cn"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Mail"/></svg> Contact</a>
   </div>
 </header>
 <main class="directory">
-  <header class="page-heading"><div><h1>People</h1><p>School of Psychological and Cognitive Sciences, Peking University</p></div><img class="slices" src="/assets/atlas/sections.svg" alt="" width="560" height="160"></header>
+  <header class="page-heading">
+    <div><h1>People</h1><p>School of Psychological and Cognitive Sciences, Peking University</p></div>
+    <img class="slices" src="/assets/atlas/sections.svg" alt="" width="560" height="160">
+  </header>
 
+  <nav class="people-nav" aria-label="Team">
+    <a href="#students">Students <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowDown"/></svg></a><a href="#assistants">Research Assistants <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowDown"/></svg></a>
+    <a href="#collaborators">Collaborators <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowDown"/></svg></a><a href="#moments">Lab moments <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowDown"/></svg></a>
+  </nav>
   <section id="section-people" class="home-section wg-people">
     <div class="home-section-bg"></div>
     <div class="container">
@@ -44,7 +52,7 @@
         <div class="col-12 col-sm-auto people-person mb-3">
           <!-- 头像链接和个人主页链接（点击头像跳转） -->
           <a href="https://www.psy.pku.edu.cn/szdw/qzjy/jsyjy/zhjy/index.htm" target="_blank" rel="noopener">
-            <img width="270" height="270" loading="lazy" class="avatar avatar-circle" src="/members/jiayu-zhan/jiayuzhan.png" alt="Jiayu Zhan profile">
+            <img width="270" height="270" loading="eager" class="avatar avatar-circle" src="/members/jiayu-zhan/jiayuzhan.png" alt="Jiayu Zhan profile">
           </a>
           <div class="portrait-title">
             <p class="entry-meta">Principal investigator</p>
@@ -63,7 +71,7 @@
           </div>
         </div>
         <!-- ========== 分类标题：学生 ========== -->
-        <div class="col-md-12"><h2 class="mb-4">Students</h2></div>
+        <div class="col-md-12" id="students"><h2 class="mb-4">Students</h2></div>
         <!-- 学生 1: Zigui Zhu -->
         <div class="col-12 col-sm-auto people-person mb-3">
           <a href="https://github.com/zhuleslie" target="_blank" rel="noopener">
@@ -164,7 +172,7 @@
             </ul>
           </div>
         </div>
-        <div class="col-md-12"><h2 class="mb-4">Research Assistants</h2></div>
+        <div class="col-md-12" id="assistants"><h2 class="mb-4">Research Assistants</h2></div>
         <div class="col-12 col-sm-auto people-person mb-3">
           <a href="https://spidermonk7.github.io" target="_blank" rel="noopener">
             <img width="270" height="270" loading="lazy" class="avatar avatar-circle" src="/members/shaoyang-cui/shaoyang.png?v=20260526" alt="Shaoyang Cui profile">
@@ -179,7 +187,7 @@
           </div>
         </div>
         <!-- ========== 分类标题：合作者 ========== -->
-        <div class="col-md-12"><h2 class="mb-4">Collaborators</h2></div>
+        <div class="col-md-12" id="collaborators"><h2 class="mb-4">Collaborators</h2></div>
         <!-- 合作者 1: Junqi Wang -->
         <div class="col-12 col-sm-auto people-person mb-3">
           <a href="https://jestondeanda.github.io/homepage/" target="_blank" rel="noopener">
@@ -201,21 +209,28 @@
     </div>
   </section>
 
-  <section class="team-photo-screen" aria-label="Lab moments">
+  <section class="team-photo-screen" id="moments" aria-label="Lab moments">
     <div class="team-photo-copy">
       <h2>Lab moments</h2>
     </div>
     <div class="team-photo-stage">
       <figure class="team-photo-main">
-        <img src="/assets/carousel/fig2.jpg" alt="ReCAST Lab group photo" loading="lazy">
+        <img src="/assets/carousel/fig2.jpg" width="1706" height="1279" alt="ReCAST Lab group photo" loading="lazy">
       </figure>
       <figure class="team-photo-inset">
-        <img src="/assets/carousel/fig1.jpg" alt="ReCAST Lab dinner group photo" loading="lazy">
+        <img src="/assets/carousel/fig1.jpg" width="1707" height="1280" alt="ReCAST Lab dinner group photo" loading="lazy">
       </figure>
     </div>
   </section>
 </main>
 
-<footer class="foot"><div><a class="brand" href="/"><img src="/assets/atlas/mark.svg" width="26" height="26" alt="">ReCAST Lab</a><span>Peking University</span></div><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">© 2026 ReCAST Lab · CC BY-NC-ND 4.0</a></footer>
+<footer class="foot"><div><a class="brand" href="/"><img src="/assets/atlas/mark.svg" width="26" height="26" alt="">ReCAST Lab</a><a href="https://www.pku.edu.cn/">Peking University <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">© 2026 ReCAST Lab · CC BY-NC-ND 4.0</a></footer>
+<dialog class="gallery" aria-labelledby="photo-title">
+  <div><h2 id="photo-title">Lab moments</h2>
+    <button class="tool" type="button" aria-label="Close" title="Close"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#X"/></svg></button>
+  </div>
+  <img alt="">
+</dialog>
+<script defer src="/assets/js/gallery.js"></script>
 </body>
 </html>

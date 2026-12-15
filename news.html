@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151517">
+  <meta name="theme-color" content="#0b0d10">
   <meta name="description" content="Talks, workshops, and updates from the lab.">
   <title>News · ReCAST Lab</title>
   <link rel="icon" href="/assets/atlas/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/recast.css">
 </head>
 <body class="subpage news-page">
@@ -14,21 +15,29 @@
   <div class="mast-inner">
     <a class="brand" href="/" aria-label="ReCAST Lab home"><img src="/assets/atlas/mark.svg" width="34" height="34" alt="">ReCAST Lab</a>
     <nav aria-label="Main navigation"><a href="/">Overview</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="news.html" aria-current="page">News</a></nav>
-    <a class="pku" href="https://www.pku.edu.cn/">Peking University <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a>
+    <a class="contact" href="mailto:jiayu.zhan@pku.edu.cn"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Mail"/></svg> Contact</a>
   </div>
 </header>
 <main class="directory">
-  <header class="page-heading"><div><h1>News</h1><p>Talks, workshops, and updates from the lab.</p></div><img class="slices" src="/assets/atlas/sections.svg" alt="" width="560" height="160"></header>
+  <header class="page-heading">
+    <div><h1>News</h1><p>Talks, workshops, and updates from the lab.</p></div>
+    <img class="slices" src="/assets/atlas/sections.svg" alt="" width="560" height="160">
+  </header>
 
   <section class="news-section" aria-label="News and invited talks">
-    <div class="archive-bar" hidden><span data-total aria-live="polite"></span><label>Year <select aria-label="Filter news by year"><option value="">All years</option></select></label></div>
+    <div class="archive-bar" hidden>
+      <label class="search"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Search"/></svg><input type="search" placeholder="Search news" aria-label="Search news"></label>
+      <span data-total aria-live="polite"></span>
+      <select aria-label="Filter news by year"><option value="">All years</option></select>
+    </div>
+    <div class="no-results" hidden>No matches <button type="button">Clear filters</button></div>
     <div class="news-list">
       <article class="news-item">
         <time>2025</time>
         <div>
           <span>Workshop · Dr. Zhan</span>
           <p>PKU Top-Tier Psychology Class Summer School · Beijing, China</p>
-          <h3>跨越心智 - 人脑与人工脑</h3>
+          <h3 lang="zh">跨越心智 - 人脑与人工脑</h3>
         </div>
       </article>
 
@@ -125,7 +134,7 @@
   </section>
 </main>
 
-<footer class="foot"><div><a class="brand" href="/"><img src="/assets/atlas/mark.svg" width="26" height="26" alt="">ReCAST Lab</a><span>Peking University</span></div><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">© 2026 ReCAST Lab · CC BY-NC-ND 4.0</a></footer>
+<footer class="foot"><div><a class="brand" href="/"><img src="/assets/atlas/mark.svg" width="26" height="26" alt="">ReCAST Lab</a><a href="https://www.pku.edu.cn/">Peking University <svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">© 2026 ReCAST Lab · CC BY-NC-ND 4.0</a></footer>
 <script defer src="/assets/js/archive.js"></script>
 </body>
 </html>

@@ -1,5 +1,7 @@
 import * as T from "../vendor/three-0.160.0.min.js";
 
+import {corticalSurface, surfaceNodes} from "./surface.js";
+
 const $ = id => document.getElementById(id);
 const canvas = $("cortex");
 const trace = $("trace");
@@ -19,17 +21,8 @@ scene.add(brain);
 const camera = new T.PerspectiveCamera(30,1,0.05,30);
 const homeRotation = [-0.18,-0.46,-0.15];
 brain.rotation.set(...homeRotation);
-const hemi = new T.HemisphereLight(0xe4e6ff,0x302533,1.05);
-scene.add(hemi);
-const key = new T.DirectionalLight(0xffe9da,2.65);
-key.position.set(-2,3,3);
-scene.add(key);
-const rim = new T.DirectionalLight(0xb4bdff,3.7);
-rim.position.set(3,1,-1);
-scene.add(rim);
-const bounce = new T.DirectionalLight(0xff896c,.85);
-bounce.position.set(-1,-2,1);scene.add(bounce);
-
+const hero = $("hero");
+let spinning=false, dirty=true;
 let renderer, mesh, lattice, positions, baseColors, colors, neighbors;
 let zoom=1, activeWave=null, stimulus=null, insertionStart=null;
 const pin = document.querySelector(".pin");
@@ -47,14 +40,14 @@ sensorPositions.forEach((pos,i)=>{
   const s=new T.Mesh(sensorGeo,new T.MeshBasicMaterial({color:0x89bacc}));
   s.position.copy(pos);s.userData.index=i;sensorGroup.add(s);
 });
-const lead=new T.Mesh(new T.CylinderGeometry(.006,.006,1,10),new T.MeshBasicMaterial({color:0xe4d6b8,depthTest:false,transparent:true,opacity:.9}));
+const lead=new T.Mesh(new T.CylinderGeometry(.006,.006,1,10),new T.MeshBasicMaterial({color:0xffc6a9,depthTest:false,transparent:true,opacity:.9}));
 lead.renderOrder=5; probe.add(lead);
 const contactGeo=new T.SphereGeometry(.019,14,10);
 const contacts=Array.from({length:4},()=>{
   const dot=new T.Mesh(contactGeo,new T.MeshBasicMaterial({color:0xb5c3ae,depthTest:false}));
   dot.renderOrder=6;probe.add(dot);return dot;
 });
-const tip=new T.Mesh(new T.SphereGeometry(.026,16,12),new T.MeshBasicMaterial({color:0xd4e8ad}));
+const tip=new T.Mesh(new T.SphereGeometry(.026,16,12),new T.MeshBasicMaterial({color:0xd0bdf8}));
 brain.add(tip);
 
 function positionProbe(fraction=1){
@@ -66,7 +59,7 @@ function positionProbe(fraction=1){
   lead.quaternion.setFromUnitVectors(vec(0,1,0),inward);
   contacts.forEach((c,i)=>{
     c.position.copy(entry).addScaledVector(inward,(i+1)*length/4);
-    c.material.color.set(i===state.contact?0xf6e39b:0x93b49e);
+    c.material.color.set(i===state.contact?0xffefe0:0xff764c);
     c.scale.setScalar(i===state.contact?1.4:.8);
   });
 }
@@ -128,7 +121,7 @@ function excite(origin){
   }
   activeWave={times,start:performance.now()/1000};
 }
-const tint=new T.Color(), warm=new T.Color(0xff713d), cool=new T.Color(0xffa272);
+const tint=new T.Color(), warm=new T.Color(0xff642b), cool=new T.Color(0xff7338);
 function paint(now){
   colors.array.set(baseColors);
   if(state.mode==="fMRI"){
@@ -164,33 +157,36 @@ function drawTrace(){
   context.clearRect(0,0,w,h);
   const m=modes[state.mode];
   context.lineWidth=1.5;
-  context.strokeStyle=state.mode==="fMRI"?"#c8bbfc":state.mode==="MEG"?"#9cddd4":"#ffa88b";
+  context.strokeStyle=state.mode==="fMRI"?"#c9b2fa":state.mode==="MEG"?"#85dfd9":"#ff896e";
   context.beginPath();
+  let endpoint;
   for(let i=0;i<=Math.ceil(w);i++){
     const value=signal(state.time-m.window+i/w*m.window);
     const y=h*(state.mode==="fMRI"?.82:.5)-clamp(value/m.range,-1,1)*h*(state.mode==="fMRI"?.78:.47);
     if(i===0)context.moveTo(i,y);else context.lineTo(i,y);
+    endpoint=y;
   }
   context.stroke();
+  context.beginPath();context.arc(w-3,endpoint,3,0,tau);
+  context.fillStyle=context.strokeStyle;context.fill();
   $("reading").textContent=signal(state.time).toFixed(state.mode==="fMRI"?2:1)+" "+m.unit;
 }
 function markSelection(){
   probe.visible=state.mode==="SEEG";sensorGroup.visible=state.mode==="MEG";tip.visible=state.mode==="fMRI";
   tip.position.copy(sources[state.region]);
-  sensorGroup.children.forEach((s,i)=>{s.scale.setScalar(i===state.sensor?1.7:1);s.material.color.set(i===state.sensor?0xdcf5a4:0x88b9c6);});
+  sensorGroup.children.forEach((s,i)=>{s.scale.setScalar(i===state.sensor?1.7:1);s.material.color.set(i===state.sensor?0xffad87:0x84e1db);});
   positionProbe();
   $("pin-label").textContent=$("channel").selectedOptions[0]?.textContent||"";
 }
 function placeMode(on){
   state.placing=on;
   $("place").setAttribute("aria-pressed",String(on));
-  $("place").querySelector("span").textContent=on?"Select a surface point":"Place probe";
+  $("place").querySelector("span").textContent=on?"Cancel":"Place probe";
   canvas.classList.toggle("placing",on);
-  const action=state.mode==="MEG"?"Select a sensor":state.mode==="fMRI"?"Select a region":"Click to stimulate";
-  $("gesture").textContent=on?"Click cortex to place probe":"Drag to rotate · "+action;
+  if(on)setSpin(false);
 }
 function changeMode(mode){
-  state.mode=mode;activeWave=null;placeMode(false);
+  state.mode=mode;hero.dataset.signal=mode;activeWave=null;placeMode(false);
   document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
   $("settings").hidden=mode!=="SEEG";
   $("signal-name").textContent=modes[mode].title;
@@ -204,28 +200,38 @@ function playback(){
   const name=state.running?"Pause signal":"Play signal";
   $("pause").setAttribute("aria-label",name);$("pause").title=name;
   $("pause").querySelector("use").setAttribute("href","/assets/vendor/icons.svg#"+(state.running?"Pause":"Play"));
+  $("live").classList.toggle("paused",!state.running);
   $("live").textContent=state.running?"Running":"Paused";
 }
 function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
   renderer.setSize(w,h,false);camera.aspect=w/h;
-  camera.position.z=Math.max(3.32,4.95/camera.aspect)/zoom;
+  const widthFit=hero.classList.contains("expanded")?4.66:5.23;
+  camera.position.z=Math.max(3.59,widthFit/camera.aspect)/zoom;
   camera.updateProjectionMatrix();
+  dirty=true;
+  drawTrace();
 }
 function updatePin(){
   const p=state.mode==="SEEG"?entry:state.mode==="MEG"?sensorPositions[state.sensor]:sources[state.region];
   const projected=p.clone().applyMatrix4(brain.matrixWorld);
-  pin.hidden=projected.z<-.04;
+  const rear=projected.z<-.04;
   projected.project(camera);
+  pin.hidden=rear||Math.abs(projected.x)>.95||Math.abs(projected.y)>.95;
+  // Aim the label inward near a viewport edge, keeping it clear of the wordmark.
+  pin.classList.toggle("right",(1+projected.x)*canvas.clientWidth/2<175);
+  pin.classList.toggle("below",(1-projected.y)*canvas.clientHeight/2<72);
   pin.style.left=(50+projected.x*50)+"%";pin.style.top=(50-projected.y*50)+"%";
 }
 const ray=new T.Raycaster();
 function pick(x,y){
+  dirty=true;
   const r=canvas.getBoundingClientRect();
   ray.setFromCamera({x:(x-r.left)/r.width*2-1,y:1-(y-r.top)/r.height*2},camera);
   if(state.mode==="MEG"){
     const [sensor]=ray.intersectObjects(sensorGroup.children,false);
-    if(sensor){state.sensor=sensor.object.userData.index;$("channel").selectedIndex=state.sensor;markSelection();return;}
+    if(sensor){state.sensor=sensor.object.userData.index;$("channel").selectedIndex=state.sensor;markSelection();drawTrace();return;}
   }
   const [hit]=ray.intersectObject(mesh,false);
   if(!hit)return;
@@ -237,7 +243,32 @@ function pick(x,y){
   }
   excite(vertex);
 }
+function setSpin(enabled){
+  spinning=enabled;
+  $("spin").setAttribute("aria-pressed",String(enabled));
+  $("spin").title=enabled?"Stop rotation":"Auto-rotate";
+}
+
+function expand(enabled){
+  hero.classList.toggle("expanded",enabled);
+  document.body.classList.toggle("expanded-view",enabled);
+  const button=$("expand");
+  button.title=enabled?"Exit expanded view":"Expand atlas";
+  button.setAttribute("aria-label",button.title);
+  button.querySelector("use").setAttribute("href","/assets/vendor/icons.svg#"+(enabled?"Minimize":"Maximize"));
+  document.querySelectorAll(".mast,.research,.foot").forEach(el=>el.inert=enabled);
+  button.focus({preventScroll:true});
+  resize();
+}
+
 function bind(){
+  $("spin").onclick=()=>{placeMode(false);setSpin(!spinning);};
+  $("expand").onclick=()=>expand(!hero.classList.contains("expanded"));
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="Escape")return;
+    if(state.placing)placeMode(false);
+    else if(hero.classList.contains("expanded"))expand(false);
+  });
   const meshButton=$("mesh-view");
   meshButton.onclick=()=>{
     lattice.visible=!lattice.visible;
@@ -252,10 +283,10 @@ function bind(){
   $("depth").oninput=e=>{state.depth=Number(e.target.value);$("depth-value").value=state.depth+" mm";positionProbe();drawTrace();};
   $("place").onclick=()=>{placeMode(!state.placing);if(state.placing){canvas.focus({preventScroll:true});canvas.scrollIntoView({block:"nearest"});}};
   $("pause").onclick=()=>{state.running=!state.running;playback();};
-  $("reset-view").onclick=()=>{zoom=1;brain.rotation.set(...homeRotation);resize();placeMode(false);};
+  $("reset-view").onclick=()=>{setSpin(false);zoom=1;brain.rotation.set(...homeRotation);resize();placeMode(false);};
   for(const [id,delta] of [["zoom-in",.1],["zoom-out",-.1]])$(id).onclick=()=>{zoom=clamp(zoom+delta,.75,1.22);resize();};
   let drag=null;
-  canvas.onpointerdown=e=>{if(e.button!==0||!e.isPrimary)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,baseX:brain.rotation.x,baseY:brain.rotation.y,moved:false};canvas.setPointerCapture(e.pointerId);};
+  canvas.onpointerdown=e=>{if(e.button!==0||!e.isPrimary)return;setSpin(false);drag={id:e.pointerId,x:e.clientX,y:e.clientY,baseX:brain.rotation.x,baseY:brain.rotation.y,moved:false};canvas.setPointerCapture(e.pointerId);};
   canvas.onpointermove=e=>{
     if(!drag||e.pointerId!==drag.id)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
@@ -266,11 +297,11 @@ function bind(){
   canvas.onlostpointercapture=canvas.onpointercancel=()=>{drag=null;};
   canvas.onkeydown=e=>{
     if(e.key.startsWith("Arrow")){
-      e.preventDefault();
+      e.preventDefault();setSpin(false);
       if(e.key==="ArrowLeft"||e.key==="ArrowRight")brain.rotation.y+=e.key==="ArrowLeft"?-.13:.13;
       else brain.rotation.x=clamp(brain.rotation.x+(e.key==="ArrowUp"?-.13:.13),-1.35,1.35);
     }else if(e.key==="Enter"){const r=canvas.getBoundingClientRect();pick(r.left+r.width/2,r.top+r.height/2);}
-    else if(e.key==="Escape")placeMode(false);
+
   };
 }
 async function init(){
@@ -285,15 +316,15 @@ async function init(){
   for(let i=0;i<count;i++){
     const [x,y,z]=xyz.subarray(3*i,3*i+3);
     positions.setXYZ(i,-(y+18)/78,(z-15)/78,-x/78);
-    const v=clamp(.35-sulc[i]*.24,.052,.72);
-    tint.setRGB(v*.98,v*.87,v*1.03).toArray(baseColors,i*3);
+    const v=clamp(.39-sulc[i]*.29,.035,.83);
+    tint.setRGB(v*.72,v*.88,v).toArray(baseColors,i*3);
   }
   colors=new T.BufferAttribute(baseColors.slice(),3);
   geom.setAttribute("position",positions);geom.setAttribute("color",colors);geom.setIndex(new T.BufferAttribute(faces,1));geom.computeVertexNormals();
-  mesh=new T.Mesh(geom,new T.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:.12,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
-  brain.add(mesh);
+  mesh=corticalSurface(geom);
+  brain.add(mesh,surfaceNodes(geom,Math.min(devicePixelRatio,2)));
   // Use the same indexed surface for the overlay so the lattice follows every sulcus.
-  lattice=new T.Mesh(geom,new T.MeshBasicMaterial({wireframe:true,color:0x281e31,transparent:true,opacity:.52,depthWrite:false}));
+  lattice=new T.Mesh(geom,new T.MeshBasicMaterial({wireframe:true,color:0xb1dfed,transparent:true,opacity:.34,depthWrite:false}));
   lattice.visible=false;brain.add(lattice);
   neighbors=Array.from({length:count},()=>new Set());
   for(let i=0;i<faces.length;i+=3){
@@ -305,29 +336,41 @@ async function init(){
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0,0);
   bind();resize();changeMode(state.mode);playback();new ResizeObserver(resize).observe(canvas.parentElement);
   let previous=performance.now(),lastPaint=0,wasWave=false;
+  let lastX, lastY;
+  // Only the waveform needs continuous updates while the surface is still.
+  hero.addEventListener("input",()=>{dirty=true;});
+  hero.addEventListener("click",()=>{dirty=true;});
+  hero.addEventListener("change",()=>{dirty=true;});
   const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;});
-  let visible=true;observer.observe(document.querySelector(".atlas-wrap"));
+  let visible=true;observer.observe(hero);
   function frame(now){
     requestAnimationFrame(frame);
     const dt=Math.min((now-previous)/1000,.15);previous=now;
     if(document.hidden||!visible)return;
+    if(spinning)brain.rotation.y+=dt*.23;
     if(insertionStart!==null){
+      dirty=true;
       const progress=clamp((now-insertionStart)/420,0,1);
       positionProbe(progress*(2-progress));
       if(progress===1)insertionStart=null;
     }
     if(state.running)state.time+=dt;
     if(now-lastPaint>40){
-      if(activeWave||wasWave||state.mode==="fMRI")paint(now/1000);
-      wasWave=!!activeWave;drawTrace();lastPaint=now;
+      if(activeWave||wasWave||(state.running&&state.mode==="fMRI")){paint(now/1000);dirty=true;}
+      wasWave=!!activeWave;if(state.running||dirty)drawTrace();lastPaint=now;
     }
-    renderer.render(scene,camera);updatePin();
+    if(dirty||brain.rotation.x!==lastX||brain.rotation.y!==lastY){
+      renderer.render(scene,camera);
+      updatePin();
+      dirty=false;lastX=brain.rotation.x;lastY=brain.rotation.y;
+    }
   }
   renderer.render(scene,camera);$("poster").hidden=true;
   requestAnimationFrame(frame);
 }
 init().catch(()=>{
-  $("atlas-status").hidden=false;$("atlas-status").textContent="Static cortical view. The interactive atlas requires WebGL.";
+  hero.classList.add("static-view");
+  $("atlas-status").hidden=false;$("atlas-status").textContent="Static cortical view. Interactive signals are unavailable.";
   document.querySelectorAll(".console button,.console input,.console select,.view-tools button").forEach(b=>b.disabled=true);
-  $("live").textContent="Offline";$("gesture").textContent="Cortical surface";canvas.hidden=true;
+  $("live").textContent="Offline";canvas.hidden=true;pin.hidden=true;
 });
