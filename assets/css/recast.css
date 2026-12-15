@@ -191,6 +191,8 @@ select {border:1px solid #3b4046;background:#16191e;border-radius:6px;padding:6p
 body:has(.gallery[open]) {overflow:hidden}
 
 /* Archives */
+.page-heading .author-key {display:flex;flex-wrap:wrap;gap:2px 20px;font-size:14px;margin-top:14px}
+.author-key sup,.byline sup {color:var(--coral);line-height:0}
 .archive-bar {min-height:75px;gap:24px;border-block:1px solid var(--line);color:var(--quiet);font-size:14px}
 .archive-bar select {min-width:127px;padding:8px 11px;color:var(--ink);font-size:14px}
 .search {gap:12px;flex:1;min-width:0}
@@ -199,13 +201,20 @@ body:has(.gallery[open]) {overflow:hidden}
 .search:focus-within {color:var(--coral)}
 .no-results {padding:60px 0;text-align:center}
 .no-results button {margin-left:18px;text-decoration:underline;color:var(--coral)}
+.paper-group {margin-top:52px}
+.group-title {font:italic 42px/1.08 var(--serif);color:var(--coral)}
 .paper {display:grid;grid-template-columns:minmax(0,27%) minmax(0,1fr);gap:5%;align-items:center;padding:42px 0;scroll-margin-top:32px}
-.paper+.paper,.news-item+.news-item {border-top:1px solid var(--line)}
+.paper:not([hidden])~.paper,.news-item+.news-item {border-top:1px solid var(--line)}
 .paper-plate {display:block;aspect-ratio:1.87;background:white;padding:9px;border-radius:4px;overflow:hidden}
 .paper-plate img {height:100%;width:100%;object-fit:contain}
 .entry-meta,.news-item span {color:var(--coral)}
 .entry-meta span {color:var(--soft);margin-right:10px;padding-right:14px;border-right:1px solid #4b4c51}
-.paper h2,.news-item h3 {font:36px/1.14 var(--serif);margin:14px 0 12px;max-width:48ch;text-wrap:balance}
+.paper h3,.news-item h3 {font:36px/1.14 var(--serif);margin:14px 0 12px;max-width:48ch;text-wrap:balance}
+.citation {align-items:start;padding-block:32px}
+.citation h3 {margin-top:0}
+@media(min-width:581px) {
+  .citation .entry-meta span {display:block;border:0;margin-bottom:9px;font:32px/1 var(--serif)}
+}
 .byline,.news-item p {color:var(--soft);font-size:16px;line-height:1.65}
 .resource-links {flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;font-weight:500}
 .resource-links a {gap:5px}.resource-links .icon {width:15px;height:15px;color:var(--coral)}
@@ -237,7 +246,7 @@ body:has(.gallery[open]) {overflow:hidden}
   .atlas {min-height:455px;max-height:550px}
   .expansion {font-size:20px}
   .view-foot {bottom:13px}
-  .paper h2,.news-item h3 {font-size:32px}
+  .paper h3,.news-item h3 {font-size:32px}
   .page-heading h1 {font-size:82px}
   .portrait-title h2 {font-size:32px}
   .people-person img {aspect-ratio:1.1}
@@ -266,7 +275,7 @@ body:has(.gallery[open]) {overflow:hidden}
   .portrait-title h3 {font-size:14px}
   .people-widget {gap:35px 3%}
   .paper {grid-template-columns:29% 1fr;padding:30px 0}
-  .paper h2,.news-item h3,.directions dt {font-size:28px}
+  .paper h3,.news-item h3,.directions dt {font-size:28px}
   .byline,.news-item p {font-size:15px}
 }
 @media(max-width:760px) {
@@ -321,8 +330,14 @@ body:has(.gallery[open]) {overflow:hidden}
   .team-photo-screen {margin-top:55px}.team-photo-stage {gap:14px}
   .archive-bar {gap:12px;min-height:64px;font-size:13px}
   .archive-bar select {min-width:98px;font-size:13px}
+  .publications-page .archive-bar {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);padding-block:12px}
+  .publications-page .search {grid-area:1/1/2/3;padding-right:82px}
+  .publications-page [data-total] {grid-area:1/2;justify-self:end}
+  .publications-page select {width:100%;padding-inline:6px}
   .search {gap:8px}
-  .paper h2,.news-item h3 {font-size:26px}
+  .paper-group {margin-top:32px}
+  .group-title {font-size:34px}
+  .paper h3,.news-item h3 {font-size:26px}
   .news-item {grid-template-columns:58px minmax(0,1fr);gap:16px;padding-block:25px}
   .news-item h3[lang=zh] {font-size:23px}
   .news-item time {font-size:26px}
@@ -332,6 +347,8 @@ body:has(.gallery[open]) {overflow:hidden}
 @media(max-width:580px) {
   .slices {display:none}
   .paper {grid-template-columns:1fr;gap:20px}
+  .paper.citation {gap:10px;padding-block:24px}
+  .page-heading .author-key {gap:4px 12px;font-size:13px}
   .paper-plate {aspect-ratio:2.05}
   .team-photo-stage {grid-template-columns:1fr}
   .archive-bar {flex-wrap:wrap;padding-block:10px}

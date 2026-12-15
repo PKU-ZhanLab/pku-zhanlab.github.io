@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d10">
-  <meta name="description" content="Selected papers, preprints, and research resources.">
+  <meta name="description" content="Research papers, preprints and meeting abstracts by ReCAST Lab members.">
   <title>Publications · ReCAST Lab</title>
   <link rel="icon" href="/assets/atlas/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,88 +20,203 @@
 </header>
 <main class="directory">
   <header class="page-heading">
-    <div><h1>Publications</h1><p>Selected papers and preprints from the lab.</p></div>
+    <div><h1>Publications</h1><p class="author-key"><span><sup>*</sup> Equal contribution</span><span><sup>✉</sup> Corresponding author</span></p></div>
     <img class="slices" src="/assets/atlas/sections.svg" alt="" width="560" height="160">
   </header>
   <section aria-label="Research publications" class="archive">
     <div class="archive-bar" hidden>
-      <label class="search"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Search"/></svg><input type="search" placeholder="Search papers or authors" aria-label="Search publications"></label>
+      <label class="search"><svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#Search"/></svg><input type="search" placeholder="Title or author" aria-label="Search publications"></label>
       <span data-total aria-live="polite"></span>
-      <select aria-label="Filter publications by year"><option value="">All years</option></select>
+      <select class="kind-filter" aria-label="Filter publications by type">
+        <option value="">All types</option>
+        <option value="published">Published papers</option>
+        <option value="accepted">Accepted papers</option>
+        <option value="preprints">Preprints</option>
+        <option value="abstracts">Meeting abstracts</option>
+      </select>
+      <select class="year-filter" aria-label="Filter publications by year"><option value="">All years</option></select>
     </div>
     <div class="no-results" hidden>No matches <button type="button">Clear filters</button></div>
-    <article class="paper" id="bach-v" data-group="Preprint">
-      <a class="paper-plate" href="https://arxiv.org/pdf/2601.14007" aria-label="BACH-V: Bridging Abstract and Concrete Human-Values in Large Language Models"><img src="/papers/preprint/bach-v.png" loading="lazy" alt=""></a>
-      <div class="paper-copy">
-        <p class="entry-meta"><span>Preprint</span> arXiv</p>
-        <h2><a href="https://arxiv.org/pdf/2601.14007">BACH-V: Bridging Abstract and Concrete Human-Values in Large Language Models</a></h2>
-        <p class="byline">Junyu Zhang, <a href="https://scholar.google.com/citations?user=OcQEZngAAAAJ&amp;hl=en">Yipeng Kang</a>, Jiong Guo, <a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan<sup>✉</sup></a>, <a href="https://scholar.google.com/citations?user=kDjBPF4AAAAJ&amp;hl=en">Junqi Wang<sup>✉</sup></a></p>
-        <div class="resource-links"><a href="https://arxiv.org/pdf/2601.14007">arXiv<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
-      </div>
-    </article>
-    <article class="paper" id="adversarial-play" data-group="2025">
-      <a class="paper-plate" href="https://openreview.net/pdf?id=8Q4xTf2SYC" aria-label="Heterogeneous Adversarial Play in Interactive Environments"><img src="/papers/nips2025/hap.png" loading="lazy" alt=""></a>
-      <div class="paper-copy">
-        <p class="entry-meta"><span>2025</span> NeurIPS</p>
-        <h2><a href="https://openreview.net/pdf?id=8Q4xTf2SYC">Heterogeneous Adversarial Play in Interactive Environments</a></h2>
-        <p class="byline"><a href="https://scholar.google.com/citations?user=j-WwUGEAAAAJ&amp;hl=en">Manjie Xu</a>, Xinyi Yang, <a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, <a href="https://scholar.google.com/citations?user=3p6YfBEAAAAJ&amp;hl=en">Wei Liang<sup>✉</sup></a>, <a href="https://scholar.google.com/citations?user=NyjV-40AAAAJ&amp;hl=en">Chi Zhang<sup>✉</sup></a>, <a href="https://scholar.google.com/citations?user=qG9l6JEAAAAJ&amp;hl=en">Yixin Zhu<sup>✉</sup></a></p>
-        <div class="resource-links"><a href="https://openreview.net/pdf?id=8Q4xTf2SYC">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://github.com/ariesssxu/hap">Code<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://vimeo.com/1132719609">Demo<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="/papers/nips2025/poster.pdf">Poster<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
-      </div>
-    </article>
-    <article class="paper" id="valuepilot" data-group="2025">
-      <a class="paper-plate" href="https://openreview.net/pdf?id=c5IJ073K2j" aria-label="ValuePilot: A Two-Phase Framework for Value-Driven Decision-Making"><img src="/papers/nips2025/valuepilot.png" loading="lazy" alt=""></a>
-      <div class="paper-copy">
-        <p class="entry-meta"><span>2025</span> NeurIPS · LAW Workshop</p>
-        <h2><a href="https://openreview.net/pdf?id=c5IJ073K2j">ValuePilot: A Two-Phase Framework for Value-Driven Decision-Making</a></h2>
-        <p class="byline"><a href="https://scholar.google.com/citations?user=PAPPQtMAAAAJ&amp;hl=en">Yitong Luo*</a>, Ziang Chen*, <a href="https://scholar.google.com/citations?user=t90UCKEAAAAJ&amp;hl=en">Hou Hei Lam</a>, <a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, <a href="https://scholar.google.com/citations?user=kDjBPF4AAAAJ&amp;hl=en">Junqi Wang</a>, <a href="https://www.zlz.link/">Zhenliang Zhang<sup>✉</sup></a>, <a href="https://scholar.google.com/citations?user=KAQ5JlYAAAAJ&amp;hl=en">Xue Feng<sup>✉</sup></a></p>
-        <div class="resource-links"><a href="https://openreview.net/pdf?id=c5IJ073K2j">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
-      </div>
-    </article>
-    <article class="paper" id="face-beauty" data-group="2021">
-      <a class="paper-plate" href="https://www.sciencedirect.com/science/article/pii/S0960982221003523" aria-label="Modelling Individual preferences reveals that face beauty is not universally perceived across cultures"><img src="/papers/key_publications/modelling21.png" loading="lazy" alt=""></a>
-      <div class="paper-copy">
-        <p class="entry-meta"><span>2021</span> Current Biology</p>
-        <h2><a href="https://www.sciencedirect.com/science/article/pii/S0960982221003523">Modelling Individual preferences reveals that face beauty is not universally perceived across cultures</a></h2>
-        <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan<sup>✉</sup></a>, <a href="https://scholar.google.com/citations?user=bj9EfQwAAAAJ&amp;hl=en">Meng Liu</a>, <a href="https://scholar.google.com/citations?user=tjidvAsAAAAJ&amp;hl=en">Oliver G.B. Garrod</a>, <a href="https://scholar.google.com/citations?user=QYTITA0AAAAJ&amp;hl=en">Christoph Daube</a>, <a href="https://scholar.google.com/citations?user=tI7ZazkAAAAJ&amp;hl=en">Robin A.A. Ince</a>, <a href="https://scholar.google.com/citations?user=gO2daQsAAAAJ&amp;hl=en">Rachael E. Jack</a>, <a href="https://scholar.google.com/citations?user=cwgW51EAAAAJ&amp;hl=en">Philippe G. Schyns<sup>✉</sup></a></p>
-        <div class="resource-links"><a href="https://www.sciencedirect.com/science/article/pii/S0960982221003523">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
-      </div>
-    </article>
-    <article class="paper" id="cultural-attractiveness" data-group="2020">
-      <a class="paper-plate" href="https://dl.acm.org/doi/pdf/10.1145/3383652.3423914" aria-label="A generative model of cultural face attractiveness"><img src="/papers/iva2020/generative20.png" loading="lazy" alt=""></a>
-      <div class="paper-copy">
-        <p class="entry-meta"><span>2020</span> Intelligent Virtual Agents</p>
-        <h2><a href="https://dl.acm.org/doi/pdf/10.1145/3383652.3423914">A generative model of cultural face attractiveness</a></h2>
-        <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, <a href="https://scholar.google.com/citations?user=bj9EfQwAAAAJ&amp;hl=en">Meng Liu</a>, <a href="https://scholar.google.com/citations?user=tjidvAsAAAAJ&amp;hl=en">Oliver G.B. Garrod</a>, <a href="https://scholar.google.com/citations?user=gO2daQsAAAAJ&amp;hl=en">Rachael E. Jack</a>, <a href="https://scholar.google.com/citations?user=cwgW51EAAAAJ&amp;hl=en">Philippe G. Schyns</a></p>
-        <div class="resource-links"><a href="https://dl.acm.org/doi/pdf/10.1145/3383652.3423914">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
-      </div>
-    </article>
-    <article class="paper" id="face-memory" data-group="2019">
-      <a class="paper-plate" href="https://www.nature.com/articles/s41562-019-0625-3" aria-label="Modelling face memory reveals task-generalizable representations"><img src="/papers/key_publications/modelling19.png" loading="lazy" alt=""></a>
-      <div class="paper-copy">
-        <p class="entry-meta"><span>2019</span> Nature Human Behaviour</p>
-        <h2><a href="https://www.nature.com/articles/s41562-019-0625-3">Modelling face memory reveals task-generalizable representations</a></h2>
-        <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, <a href="https://scholar.google.com/citations?user=tjidvAsAAAAJ&amp;hl=en">Oliver G.B. Garrod</a>, <a href="https://scholar.google.com/citations?user=W2MPFAkAAAAJ&amp;hl=en">Nicola Van Rijsbergen</a>, <a href="https://scholar.google.com/citations?user=cwgW51EAAAAJ&amp;hl=en">Philippe G. Schyns<sup>✉</sup></a></p>
-        <div class="resource-links"><a href="https://www.nature.com/articles/s41562-019-0625-3">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://www.nature.com/articles/s41562-019-0630-6">NHB Official Comment<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://www.gla.ac.uk/news/archiveofnews/2019/june/headline_651787_en.html">Glasgow News<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
-      </div>
-    </article>
-    <article class="paper" id="perceptual-decisions" data-group="2019">
-      <a class="paper-plate" href="https://www.sciencedirect.com/science/article/pii/S0960982218315483" aria-label="Dynamic Construction of Reduced Representations in the Brain for Perceptual Decision Behavior"><img src="/papers/key_publications/dynamic19.png" loading="lazy" alt=""></a>
-      <div class="paper-copy">
-        <p class="entry-meta"><span>2019</span> Current Biology</p>
-        <h2><a href="https://www.sciencedirect.com/science/article/pii/S0960982218315483">Dynamic Construction of Reduced Representations in the Brain for Perceptual Decision Behavior</a></h2>
-        <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, <a href="https://scholar.google.com/citations?user=tI7ZazkAAAAJ&amp;hl=en">Robin A.A. Ince</a>, <a href="https://scholar.google.com/citations?user=W2MPFAkAAAAJ&amp;hl=en">Nicola Van Rijsbergen</a>, <a href="https://scholar.google.com/citations?user=cwgW51EAAAAJ&amp;hl=en">Philippe G. Schyns<sup>✉</sup></a></p>
-        <div class="resource-links"><a href="https://www.sciencedirect.com/science/article/pii/S0960982218315483">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
-      </div>
-    </article>
-    <article class="paper" id="scalar-quantifiers" data-group="2017">
-      <a class="paper-plate" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6867027/pdf/HBM-38-3848.pdf" aria-label="Neural Correlates of Fine-Grained Meaning Distinctions: An fMRI Investigation of Scalar Quantifiers"><img src="/papers/hbm2017/neural17.png" loading="lazy" alt=""></a>
-      <div class="paper-copy">
-        <p class="entry-meta"><span>2017</span> Human Brain Mapping</p>
-        <h2><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6867027/pdf/HBM-38-3848.pdf">Neural Correlates of Fine-Grained Meaning Distinctions: An fMRI Investigation of Scalar Quantifiers</a></h2>
-        <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, <a href="https://scholar.google.com/citations?user=iF2CM7sAAAAJ&amp;hl=en">Xiaoming Jiang</a>, <a href="https://scholar.google.com/citations?user=lDNSTZ8AAAAJ&amp;hl=en">Stephen Politzer-Ahles</a>, Xiaolin Zhou<sup>✉</sup></p>
-        <div class="resource-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6867027/pdf/HBM-38-3848.pdf">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
-      </div>
-    </article>
+    <section class="paper-group" data-kind="published" aria-labelledby="published">
+      <h2 class="group-title" id="published">Published papers</h2>
+      <article class="paper" id="adversarial-play" data-group="2025">
+        <a class="paper-plate" href="https://openreview.net/pdf?id=8Q4xTf2SYC" aria-label="Heterogeneous Adversarial Play in Interactive Environments"><img src="/papers/nips2025/hap.png" loading="lazy" alt=""></a>
+        <div class="paper-copy">
+          <p class="entry-meta"><span>2025</span> NeurIPS</p>
+          <h3><a href="https://openreview.net/pdf?id=8Q4xTf2SYC">Heterogeneous Adversarial Play in Interactive Environments</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=j-WwUGEAAAAJ&amp;hl=en">Manjie Xu</a>, Xinyi Yang, <a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, <a href="https://scholar.google.com/citations?user=3p6YfBEAAAAJ&amp;hl=en">Wei Liang<sup>✉</sup></a>, <a href="https://scholar.google.com/citations?user=NyjV-40AAAAJ&amp;hl=en">Chi Zhang<sup>✉</sup></a>, <a href="https://scholar.google.com/citations?user=qG9l6JEAAAAJ&amp;hl=en">Yixin Zhu<sup>✉</sup></a></p>
+          <div class="resource-links"><a href="https://openreview.net/pdf?id=8Q4xTf2SYC">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://github.com/ariesssxu/hap">Code<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://vimeo.com/1132719609">Demo<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="/papers/nips2025/poster.pdf">Poster<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper" id="valuepilot" data-group="2025">
+        <a class="paper-plate" href="https://openreview.net/pdf?id=c5IJ073K2j" aria-label="ValuePilot: A Two-Phase Framework for Value-Driven Decision-Making"><img src="/papers/nips2025/valuepilot.png" loading="lazy" alt=""></a>
+        <div class="paper-copy">
+          <p class="entry-meta"><span>2025</span> NeurIPS · LAW Workshop</p>
+          <h3><a href="https://openreview.net/pdf?id=c5IJ073K2j">ValuePilot: A Two-Phase Framework for Value-Driven Decision-Making</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=PAPPQtMAAAAJ&amp;hl=en">Yitong Luo<sup>*</sup></a>, Ziang Chen<sup>*</sup>, <a href="https://scholar.google.com/citations?user=t90UCKEAAAAJ&amp;hl=en">Hou Hei Lam</a>, <a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, <a href="https://scholar.google.com/citations?user=kDjBPF4AAAAJ&amp;hl=en">Junqi Wang</a>, <a href="https://www.zlz.link/">Zhenliang Zhang<sup>✉</sup></a>, <a href="https://scholar.google.com/citations?user=KAQ5JlYAAAAJ&amp;hl=en">Xue Feng<sup>✉</sup></a></p>
+          <div class="resource-links"><a href="https://openreview.net/pdf?id=c5IJ073K2j">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper citation" id="taddl-v" data-group="2025">
+        <p class="entry-meta"><span>2025</span> Science China Technological Sciences</p>
+        <div class="paper-copy">
+          <h3><a href="https://doi.org/10.1007/s11431-025-3090-5">Ability decomposition and difficulty quantification of visual tasks: Towards systematic evaluations of artificial general intelligence</a></h3>
+          <p class="byline"><a href="https://spidermonk7.github.io/">Shaoyang Cui</a>, Xinyi He, Jiaheng Han, Zhenliang Zhang, Yujia Peng<sup>✉</sup></p>
+          <div class="resource-links"><a href="https://doi.org/10.1007/s11431-025-3090-5">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://github.com/spidermonk7/TAL-V">Code<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper" id="face-beauty" data-group="2021">
+        <a class="paper-plate" href="https://www.sciencedirect.com/science/article/pii/S0960982221003523" aria-label="Modeling individual preferences reveals that face beauty is not universally perceived across cultures"><img src="/papers/key_publications/modelling21.png" loading="lazy" alt=""></a>
+        <div class="paper-copy">
+          <p class="entry-meta"><span>2021</span> Current Biology</p>
+          <h3><a href="https://www.sciencedirect.com/science/article/pii/S0960982221003523">Modeling individual preferences reveals that face beauty is not universally perceived across cultures</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan<sup>✉</sup></a>, <a href="https://scholar.google.com/citations?user=bj9EfQwAAAAJ&amp;hl=en">Meng Liu</a>, <a href="https://scholar.google.com/citations?user=tjidvAsAAAAJ&amp;hl=en">Oliver G.B. Garrod</a>, <a href="https://scholar.google.com/citations?user=QYTITA0AAAAJ&amp;hl=en">Christoph Daube</a>, <a href="https://scholar.google.com/citations?user=tI7ZazkAAAAJ&amp;hl=en">Robin A.A. Ince</a>, <a href="https://scholar.google.com/citations?user=gO2daQsAAAAJ&amp;hl=en">Rachael E. Jack</a>, <a href="https://scholar.google.com/citations?user=cwgW51EAAAAJ&amp;hl=en">Philippe G. Schyns<sup>✉</sup></a></p>
+          <div class="resource-links"><a href="https://www.sciencedirect.com/science/article/pii/S0960982221003523">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://doi.org/10.31234/osf.io/34vsj">PsyArXiv<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper" id="cultural-attractiveness" data-group="2020">
+        <a class="paper-plate" href="https://dl.acm.org/doi/pdf/10.1145/3383652.3423914" aria-label="A generative model of cultural face attractiveness"><img src="/papers/iva2020/generative20.png" loading="lazy" alt=""></a>
+        <div class="paper-copy">
+          <p class="entry-meta"><span>2020</span> Intelligent Virtual Agents</p>
+          <h3><a href="https://dl.acm.org/doi/pdf/10.1145/3383652.3423914">A generative model of cultural face attractiveness</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, <a href="https://scholar.google.com/citations?user=bj9EfQwAAAAJ&amp;hl=en">Meng Liu</a>, <a href="https://scholar.google.com/citations?user=tjidvAsAAAAJ&amp;hl=en">Oliver G.B. Garrod</a>, <a href="https://scholar.google.com/citations?user=gO2daQsAAAAJ&amp;hl=en">Rachael E. Jack</a>, <a href="https://scholar.google.com/citations?user=cwgW51EAAAAJ&amp;hl=en">Philippe G. Schyns</a></p>
+          <div class="resource-links"><a href="https://dl.acm.org/doi/pdf/10.1145/3383652.3423914">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper" id="face-memory" data-group="2019">
+        <a class="paper-plate" href="https://www.nature.com/articles/s41562-019-0625-3" aria-label="Modelling face memory reveals task-generalizable representations"><img src="/papers/key_publications/modelling19.png" loading="lazy" alt=""></a>
+        <div class="paper-copy">
+          <p class="entry-meta"><span>2019</span> Nature Human Behaviour</p>
+          <h3><a href="https://www.nature.com/articles/s41562-019-0625-3">Modelling face memory reveals task-generalizable representations</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, <a href="https://scholar.google.com/citations?user=tjidvAsAAAAJ&amp;hl=en">Oliver G.B. Garrod</a>, <a href="https://scholar.google.com/citations?user=W2MPFAkAAAAJ&amp;hl=en">Nicola van Rijsbergen</a>, <a href="https://scholar.google.com/citations?user=cwgW51EAAAAJ&amp;hl=en">Philippe G. Schyns<sup>✉</sup></a></p>
+          <div class="resource-links"><a href="https://www.nature.com/articles/s41562-019-0625-3">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://www.nature.com/articles/s41562-019-0630-6">NHB Official Comment<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://www.gla.ac.uk/news/archiveofnews/2019/june/headline_651787_en.html">Glasgow News<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://doi.org/10.31234/osf.io/wsvu8">PsyArXiv<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper" id="perceptual-decisions" data-group="2019">
+        <a class="paper-plate" href="https://www.sciencedirect.com/science/article/pii/S0960982218315483" aria-label="Dynamic Construction of Reduced Representations in the Brain for Perceptual Decision Behavior"><img src="/papers/key_publications/dynamic19.png" loading="lazy" alt=""></a>
+        <div class="paper-copy">
+          <p class="entry-meta"><span>2019</span> Current Biology</p>
+          <h3><a href="https://www.sciencedirect.com/science/article/pii/S0960982218315483">Dynamic Construction of Reduced Representations in the Brain for Perceptual Decision Behavior</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, <a href="https://scholar.google.com/citations?user=tI7ZazkAAAAJ&amp;hl=en">Robin A.A. Ince</a>, <a href="https://scholar.google.com/citations?user=W2MPFAkAAAAJ&amp;hl=en">Nicola van Rijsbergen</a>, <a href="https://scholar.google.com/citations?user=cwgW51EAAAAJ&amp;hl=en">Philippe G. Schyns<sup>✉</sup></a></p>
+          <div class="resource-links"><a href="https://www.sciencedirect.com/science/article/pii/S0960982218315483">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper" id="scalar-quantifiers" data-group="2017">
+        <a class="paper-plate" href="https://doi.org/10.1002/hbm.23633" aria-label="Neural Correlates of Fine-Grained Meaning Distinctions: An fMRI Investigation of Scalar Quantifiers"><img src="/papers/hbm2017/neural17.png" loading="lazy" alt=""></a>
+        <div class="paper-copy">
+          <p class="entry-meta"><span>2017</span> Human Brain Mapping</p>
+          <h3><a href="https://doi.org/10.1002/hbm.23633">Neural Correlates of Fine-Grained Meaning Distinctions: An fMRI Investigation of Scalar Quantifiers</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan<sup>*</sup></a>, <a href="https://scholar.google.com/citations?user=iF2CM7sAAAAJ&amp;hl=en">Xiaoming Jiang<sup>*</sup></a>, <a href="https://scholar.google.com/citations?user=lDNSTZ8AAAAJ&amp;hl=en">Stephen Politzer-Ahles<sup>*</sup></a>, Xiaolin Zhou<sup>✉</sup></p>
+          <div class="resource-links"><a href="https://doi.org/10.1002/hbm.23633">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper citation" id="reading-chinese" data-group="2013">
+        <p class="entry-meta"><span>2013</span> Frontiers in Human Neuroscience</p>
+        <div class="paper-copy">
+          <h3><a href="https://doi.org/10.3389/fnhum.2013.00753">fMRI evidence for the interaction between orthography and phonology in reading Chinese compound words</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, Hongbo Yu, Xiaolin Zhou<sup>✉</sup></p>
+          <div class="resource-links"><a href="https://doi.org/10.3389/fnhum.2013.00753">Paper<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://pubmed.ncbi.nlm.nih.gov/24319418/">PubMed<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+    </section>
+    <section class="paper-group" data-kind="accepted" aria-labelledby="accepted">
+      <h2 class="group-title" id="accepted">Accepted papers</h2>
+      <article class="paper citation" id="vidnum" data-group="2027">
+        <p class="entry-meta"><span>2027</span> AAAI · Accepted</p>
+        <div class="paper-copy">
+          <h3><a href="https://arxiv.org/abs/2604.03701">VidNum: Diagnosing VLM Failure Modes in Video-Grounded Numerical Reasoning</a></h3>
+          <p class="byline"><a href="https://spidermonk7.github.io/">Shaoyang Cui</a>, Yaodi Luo, Peize He, Lingbei Meng<sup>✉</sup></p>
+          <div class="resource-links"><a href="https://arxiv.org/abs/2604.03701">arXiv<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://vidnumteam.github.io/">Project<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+    </section>
+    <section class="paper-group" data-kind="preprints" aria-labelledby="preprints">
+      <h2 class="group-title" id="preprints">Preprints</h2>
+      <article class="paper citation" id="inquitree" data-group="2026">
+        <p class="entry-meta"><span>2026</span> arXiv · Preprint</p>
+        <div class="paper-copy">
+          <h3><a href="https://arxiv.org/abs/2606.09550">InquiTree: Evaluating AI Agents in the Scientific Inquiry Loop with Paper-Derived Research Trees</a></h3>
+          <p class="byline"><a href="https://spidermonk7.github.io/">Shaoyang Cui</a></p>
+          <div class="resource-links"><a href="https://arxiv.org/abs/2606.09550">arXiv<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a><a href="https://inquidtree.github.io/">Project<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper" id="bach-v" data-group="2026">
+        <a class="paper-plate" href="https://arxiv.org/pdf/2601.14007" aria-label="BACH-V: Bridging Abstract and Concrete Human-Values in Large Language Models"><img src="/papers/preprint/bach-v.png" loading="lazy" alt=""></a>
+        <div class="paper-copy">
+          <p class="entry-meta"><span>2026</span> arXiv · Preprint</p>
+          <h3><a href="https://arxiv.org/pdf/2601.14007">BACH-V: Bridging Abstract and Concrete Human-Values in Large Language Models</a></h3>
+          <p class="byline">Junyu Zhang, <a href="https://scholar.google.com/citations?user=OcQEZngAAAAJ&amp;hl=en">Yipeng Kang</a>, Jiong Guo, <a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan<sup>✉</sup></a>, <a href="https://scholar.google.com/citations?user=kDjBPF4AAAAJ&amp;hl=en">Junqi Wang<sup>✉</sup></a></p>
+          <div class="resource-links"><a href="https://arxiv.org/pdf/2601.14007">arXiv<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper citation" id="ctm" data-group="2024">
+        <p class="entry-meta"><span>2024</span> arXiv · Preprint</p>
+        <div class="paper-copy">
+          <h3><a href="https://arxiv.org/abs/2501.03062">Digging into CTM's consciousness: A possible mechanism for CTM generating self-conscious</a></h3>
+          <p class="byline"><a href="https://spidermonk7.github.io/">Shaoyang Cui</a>, Shanglin Wu, Nikolai Madlener</p>
+          <div class="resource-links"><a href="https://arxiv.org/abs/2501.03062">arXiv<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper citation" id="identity-prediction" data-group="2017">
+        <p class="entry-meta"><span>2017</span> bioRxiv · Preprint</p>
+        <div class="paper-copy">
+          <h3><a href="https://doi.org/10.1101/125591">Efficient Information Contents Flow Down from Memory to Predict the Identity of Faces</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, Oliver G.B. Garrod, Nicola van Rijsbergen, Philippe G. Schyns<sup>✉</sup></p>
+          <div class="resource-links"><a href="https://doi.org/10.1101/125591">bioRxiv<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+    </section>
+    <section class="paper-group" data-kind="abstracts" aria-labelledby="abstracts">
+      <h2 class="group-title" id="abstracts">Meeting abstracts</h2>
+      <article class="paper citation" id="3d-face-bias" data-group="2025">
+        <p class="entry-meta"><span>2025</span> Journal of Vision · VSS</p>
+        <div class="paper-copy">
+          <h3><a href="https://doi.org/10.1167/jov.25.9.2382">Decomposing the perceptual and conceptual bias of 3D face memory in individual participants</a></h3>
+          <p class="byline"><a href="https://github.com/zhuleslie">Zigui Zhu</a>, Xiaoxue Gao, Philippe Schyns, <a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a></p>
+          <div class="resource-links"><a href="https://doi.org/10.1167/jov.25.9.2382">Abstract<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper citation" id="identity-flow" data-group="2025">
+        <p class="entry-meta"><span>2025</span> Journal of Vision · VSS</p>
+        <div class="paper-copy">
+          <h3><a href="https://doi.org/10.1167/jov.25.9.2861">Tracing the Flow of Perceptual Features in the Occipital-Ventral Pathway for Facial Identity Analysis</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=6AErr0UAAAAJ&amp;hl=en">Yinuo Yang</a>, Yuening Yan, Philippe Schyns, <a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a></p>
+          <div class="resource-links"><a href="https://doi.org/10.1167/jov.25.9.2861">Abstract<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper citation" id="beauty-vss" data-group="2021">
+        <p class="entry-meta"><span>2021</span> Journal of Vision · VSS</p>
+        <div class="paper-copy">
+          <h3><a href="https://doi.org/10.1167/jov.21.9.2739">Modelling individual preferences reveals that face beauty is not universally perceived across cultures</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, Meng Liu, Oliver Garrod, Christoph Daube, Robin Ince, Rachael Jack, Philippe Schyns</p>
+          <div class="resource-links"><a href="https://doi.org/10.1167/jov.21.9.2739">Abstract<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper citation" id="feature-representations" data-group="2018">
+        <p class="entry-meta"><span>2018</span> Journal of Vision · VSS</p>
+        <div class="paper-copy">
+          <h3><a href="https://doi.org/10.1167/18.10.735">Dynamic Construction of Feature-Based Representations for Perceptual Decisions in the Occipito-Ventral Pathway</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, Robin Ince, Nicola van Rijsbergen, Philippe Schyns</p>
+          <div class="resource-links"><a href="https://doi.org/10.1167/18.10.735">Abstract<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper citation" id="familiar-faces" data-group="2017">
+        <p class="entry-meta"><span>2017</span> Journal of Vision · VSS</p>
+        <div class="paper-copy">
+          <h3><a href="https://doi.org/10.1167/17.10.916">Objective Analysis of the Subjective Information Contents of Memory of Familiar Faces</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, Nicola van Rijsbergen, Oliver Garrod, Philippe Schyns</p>
+          <div class="resource-links"><a href="https://doi.org/10.1167/17.10.916">Abstract<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper citation" id="3d-face-memory" data-group="2016">
+        <p class="entry-meta"><span>2016</span> Journal of Vision · VSS</p>
+        <div class="paper-copy">
+          <h3><a href="https://doi.org/10.1167/16.12.211">Visualizing the Information Content of 3D Face Memory in Individual Participants</a></h3>
+          <p class="byline"><a href="https://scholar.google.com/citations?user=8dCtFiIAAAAJ&amp;hl=en">Jiayu Zhan</a>, Nicola van Rijsbergen, Oliver Garrod, Philippe Schyns</p>
+          <div class="resource-links"><a href="https://doi.org/10.1167/16.12.211">Abstract<svg class="icon" aria-hidden="true"><use href="/assets/vendor/icons.svg#ArrowUpRight"/></svg></a></div>
+        </div>
+      </article>
+    </section>
   </section>
 </main>
 
