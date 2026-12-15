@@ -1,0 +1,14 @@
+fsaverage5.bin contains the left and right pial meshes and sulcal-depth values
+of the FreeSurfer fsaverage5 average cortical template. Source archive:
+Nilearn 0.10.4, nilearn/datasets/data/fsaverage5/{pial,sulc}_{left,right}.gii.gz.
+https://nilearn.github.io/stable/modules/generated/nilearn.datasets.fetch_surf_fsaverage.html
+Fischl, Sereno & Dale (1999), NeuroImage 9, 195-207.
+The surface geometry is an anatomical reference. Electrode positions, sensor
+arrays, activity and recordings are synthetic and are not part of the dataset.
+
+Little-endian layout: uint32 vertex count, uint32 triangle index count,
+float32 XYZ positions (surface RAS, mm), float32 sulcal depth, then uint16
+triangle indices. cortex.webp is a still render of this mesh.
+
+Three.js r160 (MIT) and Lucide icons (ISC / MIT) are distributed with their
+notices in ../vendor/.
