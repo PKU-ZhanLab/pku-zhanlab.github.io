@@ -206,20 +206,18 @@ body:has(.gallery[open]) {overflow:hidden}
 .paper {display:grid;grid-template-columns:minmax(0,27%) minmax(0,1fr);gap:5%;align-items:center;padding:42px 0;scroll-margin-top:32px}
 .paper:not([hidden])~.paper,.news-item+.news-item {border-top:1px solid var(--line)}
 .paper-plate {display:block;aspect-ratio:1.87;background:white;padding:9px;border-radius:4px;overflow:hidden}
+.paper-plate.dark-plate {background:black;outline:1px solid var(--line);outline-offset:-1px}
 .paper-plate img {height:100%;width:100%;object-fit:contain}
 .entry-meta,.news-item span {color:var(--coral)}
 .entry-meta span {color:var(--soft);margin-right:10px;padding-right:14px;border-right:1px solid #4b4c51}
 .paper h3,.news-item h3 {font:36px/1.14 var(--serif);margin:14px 0 12px;max-width:48ch;text-wrap:balance}
-.citation {align-items:start;padding-block:32px}
-.citation h3 {margin-top:0}
-.paper.meeting-abstract {padding-block:22px}
-.paper.meeting-abstract h3 {font-size:26px;line-height:1.22;max-width:62ch;margin-bottom:6px}
+.paper.meeting-abstract {align-items:start;padding-block:22px}
+.paper.meeting-abstract h3 {font-size:26px;line-height:1.22;max-width:62ch;margin:0 0 6px}
 .meeting-abstract .entry-meta {color:var(--mint)}
 .meeting-abstract h3 .icon {margin-left:6px;color:var(--mint);width:16px;height:16px}
 .meeting-abstract .byline {font-size:14px}
 @media(min-width:581px) {
-  .citation .entry-meta span {display:block;border:0;margin-bottom:9px;font:32px/1 var(--serif)}
-  .meeting-abstract .entry-meta span {font-size:25px}
+  .meeting-abstract .entry-meta span {display:block;border:0;margin-bottom:9px;font:25px/1 var(--serif)}
 }
 .byline,.news-item p {color:var(--soft);font-size:16px;line-height:1.65}
 .resource-links {flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;font-weight:500}
@@ -354,8 +352,7 @@ body:has(.gallery[open]) {overflow:hidden}
 @media(max-width:580px) {
   .slices {display:none}
   .paper {grid-template-columns:1fr;gap:20px}
-  .paper.citation {gap:10px;padding-block:24px}
-  .paper.meeting-abstract {padding-block:18px}
+  .paper.meeting-abstract {gap:10px;padding-block:18px}
   .page-heading .author-key {gap:4px 12px;font-size:13px}
   .paper-plate {aspect-ratio:2.05}
   .team-photo-stage {grid-template-columns:1fr}
